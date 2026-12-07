@@ -12,6 +12,7 @@
 | 4 — блюда и подсчёт стоимости | [`lab4`](https://github.com/SKARPIUS/web-lab1/tree/lab4) | <https://food-construct-lab4.netlify.app/> |
 | 5 — фильтры и новые категории | [`lab5`](https://github.com/SKARPIUS/web-lab1/tree/lab5) | <https://food-construct-lab5.netlify.app/> |
 | 6 — комбо и уведомления | [`lab6`](https://github.com/SKARPIUS/web-lab1/tree/lab6) | <https://food-construct-lab6.netlify.app/> |
+| 7 — загрузка блюд через API | [`lab7`](https://github.com/SKARPIUS/web-lab1/tree/lab7) | <https://food-construct-lab7.netlify.app/> |
 
 Ветка `main` содержит итоговую версию со всеми лабораторными: <https://github.com/SKARPIUS/web-lab1> (GitHub Pages — <https://skarpius.github.io/web-lab1/>).
 
@@ -26,11 +27,12 @@ lab1/
 │   ├── style.css       # общие стили сайта
 │   └── menu.css        # стили страницы «Собрать ланч» и формы заказа
 ├── js/
-│   ├── data.js         # массив блюд (лабораторные работы 4–6)
+│   ├── api.js          # загрузка блюд с API (функция loadDishes)
 │   ├── render.js       # вывод карточек блюд на страницу
 │   ├── order.js        # выбор блюд и подсчёт стоимости заказа
 │   ├── filters.js      # фильтрация блюд по категориям
 │   └── validate.js     # проверка состава ланча и уведомления
+├── api.json            # данные о блюдах в формате API
 ├── images/
 │   ├── 1683967488_d49474.jpg      # фото блюд на главной
 │   ├── favicon.svg
@@ -55,6 +57,8 @@ python -m http.server 8000
 ```
 
 и открыть <http://localhost:8000>.
+
+Страница «Собрать ланч» загружает блюда через `fetch` из `api.json`, поэтому её нужно открывать именно через сервер: при открытии файла «двойным кликом» браузер блокирует такой запрос.
 
 ## Как проверялся код
 
@@ -182,6 +186,18 @@ python -m http.server 8000
 | Пять видов уведомлений с нужными текстами | `getComboError()` |
 | Уведомление создаётся динамически, поверх страницы, по центру, не двигается при прокрутке | `showNotification()`, `.notification` (`position: fixed`) |
 | Смена цвета фона и текста кнопки при наведении, закрытие по клику | `.notification__button:hover`, обработчик `click` |
+
+## Лабораторная работа 7: загрузка блюд через API
+
+| Требование | Где реализовано |
+| --- | --- |
+| Функция `loadDishes()` с запросом к API | `js/api.js` |
+| Запрос через `fetch` | `fetch(DISHES_API_URL)` |
+| Все блюда загружаются с сервера | `window.dishes = await response.json()`, затем `window.renderDishes()` |
+| Внешнее отображение не изменилось | вёрстка карточек в `js/render.js` осталась прежней |
+| Фильтрация, выбор, стоимость, проверка состава работают | `js/filters.js`, `js/order.js`, `js/validate.js` |
+
+В качестве источника данных используется файл `api.json` в корне сайта (так требовалось в объявлении: публичные URL API не работают). Чтобы загрузить данные с другого адреса, достаточно поменять константу `DISHES_API_URL` в `js/api.js`.
 
 ## Публикация сайта
 
