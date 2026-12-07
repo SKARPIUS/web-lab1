@@ -370,4 +370,132 @@
     display: none;
 }
 
+/* Блок с доступными комбо */
+.combos {
+    margin: 0 0 30px;
+}
+
+.combos__title {
+    margin: 24px 0 46px;
+    padding: 0;
+    font-size: 32px;
+    font-weight: 700;
+    color: #000000;
+    text-align: center;
+}
+
+.combos__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 44px 24px;
+}
+
+/* Вариант ланча */
+.combo {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+/* Блюдо внутри варианта: иконка и подпись друг под другом */
+.combo__dish {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.combo__image {
+    width: 72px;
+    height: 72px;
+    transition: transform 0.2s ease;
+}
+
+/* Изображения блока приподнимаются и увеличиваются при наведении */
+.combo__image:hover {
+    transform: translateY(-6px) scale(1.1);
+}
+
+.combo__caption {
+    margin: 8px 0 0;
+    padding: 0;
+    font-size: 18px;
+    font-weight: 400;
+    color: #1a1a1a;
+    text-align: center;
+}
+
+/* Подпись под иконкой десерта — на 2 пункта меньше */
+.combo__note {
+    margin: 4px 0 0;
+    padding: 0;
+    font-size: 16px;
+    font-weight: 400;
+    font-style: italic;
+    color: #1a1a1a;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .combos__list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .combos__list {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .combo {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px 20px;
+    }
+}
+
+/* Уведомление о неверном составе ланча */
+.notification {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 1000;
+    width: 520px;
+    max-width: calc(100% - 40px);
+    padding: 44px 40px 40px;
+    border: 1px solid #000000;
+    background-color: #ffffff;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.notification__text {
+    margin: 0;
+    padding: 0;
+    font-size: 24px;
+    font-weight: 400;
+    color: #1a1a1a;
+    line-height: 1.4;
+}
+
+.notification__button {
+    margin-top: 36px;
+    padding: 12px 44px;
+    border: 1px solid #000000;
+    border-radius: 30px;
+    background-color: #ffffff;
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: #1a1a1a;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* При наведении меняются цвет фона и текста кнопки */
+.notification__button:hover {
+    background-color: #000000;
+    color: #ffffff;
+}
+
 
