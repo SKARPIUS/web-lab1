@@ -1,0 +1,96 @@
+/* Стили страницы «Собрать ланч» */
+
+/* Блок с блюдами: сетка из трёх колонок */
+.dishes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Блок каждого блюда: вертикальный флекс */
+.dish {
+    display: flex;
+    flex-direction: column;
+    padding: 30px 40px;
+    border: 2px solid transparent;
+    border-radius: 35px;
+    background-color: #ffffff;
+    filter: drop-shadow(17px 19px 24px rgba(0, 0, 0, 0.13));
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+/* Появление рамки при наведении на блок блюда */
+.dish:hover {
+    border: 2px solid tomato;
+}
+
+/* Изображение блюда */
+.dish__image {
+    width: 100%;
+    height: auto;
+    border-radius: 35px;
+}
+
+/* Цена */
+.dish__price {
+    margin: 24px 0 0;
+    padding: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: #000000;
+}
+
+/* Название блюда: растягивается, чтобы вес и кнопка были на одном уровне */
+.dish__name {
+    flex-grow: 1;
+    margin: 8px 0 0;
+    padding: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+/* Вес или объём блюда */
+.dish__weight {
+    margin: 16px 0 0;
+    padding: 0;
+    font-size: 16px;
+    font-weight: 400;
+    color: #808080;
+}
+
+/* Кнопка «Добавить» */
+.dish__button {
+    margin-top: 20px;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 10px;
+    background-color: #f1eee9;
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: #1a1a1a;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* При наведении на блок блюда меняется цвет фона кнопки */
+.dish:hover .dish__button {
+    background-color: lightgray;
+}
+
+/* Адаптивность страницы «Собрать ланч» */
+@media (max-width: 800px) {
+    .dishes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .dishes {
+        grid-template-columns: 1fr;
+    }
+}

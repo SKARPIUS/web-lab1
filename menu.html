@@ -8,21 +8,100 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/menu.css">
 </head>
 <body>
     <header class="header">
         <h1 class="header__title">Food Construct</h1>
         <nav class="nav">
             <a class="nav__link" href="index.html">О нас</a>
-            <a class="nav__link" href="menu.html">Собрать ланч</a>
+            <a class="nav__link active" href="menu.html">Собрать ланч</a>
             <a class="nav__link" href="orders.html">Заказы</a>
             <a class="nav__link" href="index.html#contacts">Контакты</a>
         </nav>
     </header>
 
     <main class="main">
-        <h2 class="section-title">Собрать ланч</h2>
-        <p class="text">На этой странице вы сможете выбрать суп, горячее блюдо, салат и напиток и добавить их в свой ланч. Страница находится в разработке.</p>
+        <section class="menu-section">
+            <h2 class="section-title">Выберите суп</h2>
+            <div class="dishes">
+                <div class="dish">
+                    <img class="dish__image" src="images/menu/soups/gazpacho.jpg" alt="Гаспачо с гренками" width="900" height="900">
+                    <p class="dish__price">195&#160;₽</p>
+                    <p class="dish__name">Гаспачо</p>
+                    <p class="dish__weight">350&#160;г</p>
+                    <button class="dish__button" type="button">Добавить</button>
+                </div>
+                <div class="dish">
+                    <img class="dish__image" src="images/menu/soups/mushroom_soup.jpg" alt="Грибной суп-пюре с шампиньонами" width="900" height="900">
+                    <p class="dish__price">185&#160;₽</p>
+                    <p class="dish__name">Грибной суп-пюре</p>
+                    <p class="dish__weight">330&#160;г</p>
+                    <button class="dish__button" type="button">Добавить</button>
+                </div>
+                <div class="dish">
+                    <img class="dish__image" src="images/menu/soups/norwegian_soup.jpg" alt="Норвежский суп с лососем" width="900" height="900">
+                    <p class="dish__price">270&#160;₽</p>
+                    <p class="dish__name">Норвежский суп</p>
+                    <p class="dish__weight">330&#160;г</p>
+                    <button class="dish__button" type="button">Добавить</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-section">
+            <h2 class="section-title">Выберите главное блюдо</h2>
+            <div class="dishes">
+                <div class="dish">
+                    <img class="dish__image" src="images/menu/main/friedpotatoeswithmushrooms1.jpg" alt="Жареная картошка с грибами" width="900" height="900">
+                    <p class="dish__price">150&#160;₽</p>
+                    <p class="dish__name">Жареная картошка с грибами</p>
+                    <p class="dish__weight">250&#160;г</p>
+                    <button class="dish__button" type="button">Добавить</button>
+                </div>
+                <div class="dish">
+                    <img class="dish__image" src="images/menu/main/lasagna.jpg" alt="Лазанья с томатным соусом" width="900" height="900">
+                    <p class="dish__price">385&#160;₽</p>
+                    <p class="dish__name">Лазанья</p>
+                    <p class="dish__weight">310&#160;г</p>
+                    <button class="dish__button" type="button">Добавить</button>
+                </div>
+                <div class="dish">
+                    <img class="dish__image" src="images/menu/main/chickencutletsandmashedpotatoes.jpg" alt="Котлеты из курицы с картофельным пюре" width="900" height="900">
+                    <p class="dish__price">225&#160;₽</p>
+                    <p class="dish__name">Котлеты из курицы с картофельным пюре</p>
+                    <p class="dish__weight">280&#160;г</p>
+                    <button class="dish__button" type="button">Добавить</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-section">
+            <h2 class="section-title">Выберите напиток</h2>
+            <div class="dishes">
+                <div class="dish">
+                    <img class="dish__image" src="images/menu/beverages/orangejuice.jpg" alt="Апельсиновый сок" width="900" height="900">
+                    <p class="dish__price">120&#160;₽</p>
+                    <p class="dish__name">Апельсиновый сок</p>
+                    <p class="dish__weight">300&#160;мл</p>
+                    <button class="dish__button" type="button">Добавить</button>
+                </div>
+                <div class="dish">
+                    <img class="dish__image" src="images/menu/beverages/applejuice.jpg" alt="Яблочный сок" width="900" height="900">
+                    <p class="dish__price">90&#160;₽</p>
+                    <p class="dish__name">Яблочный сок</p>
+                    <p class="dish__weight">300&#160;мл</p>
+                    <button class="dish__button" type="button">Добавить</button>
+                </div>
+                <div class="dish">
+                    <img class="dish__image" src="images/menu/beverages/carrotjuice.jpg" alt="Морковный сок" width="900" height="900">
+                    <p class="dish__price">110&#160;₽</p>
+                    <p class="dish__name">Морковный сок</p>
+                    <p class="dish__weight">300&#160;мл</p>
+                    <button class="dish__button" type="button">Добавить</button>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="footer" id="contacts">
