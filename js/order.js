@@ -2,13 +2,17 @@
 const selectedDishes = {
     soup: null,
     main_course: null,
-    beverage: null
+    salad: null,
+    beverage: null,
+    dessert: null
 };
 
 const emptyDishTexts = {
     soup: 'Блюдо не выбрано',
     main_course: 'Блюдо не выбрано',
-    beverage: 'Напиток не выбран'
+    salad: 'Блюдо не выбрано',
+    beverage: 'Напиток не выбран',
+    dessert: 'Десерт не выбран'
 };
 
 const summaryElement = document.querySelector('.order-summary');
