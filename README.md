@@ -1,11 +1,19 @@
-# Сайт «Food Construct» — лабораторные работы № 1 и № 2
+# Сайт «Food Construct» — лабораторные работы № 1–6
 
 Сайт компании, доставляющей бизнес-ланчи в Москве. Предмет: «Основы веб-технологий».
 
-**Готовые ссылки для сдачи:**
+Каждая лабораторная работа хранится в отдельной ветке репозитория и опубликована на отдельном сайте Netlify.
 
-- Сайт на хостинге: <https://skarpius.github.io/web-lab1/> (GitHub Pages), резервная копия — <https://food-construct-lab1.netlify.app/>
-- Репозиторий с кодом: <https://github.com/SKARPIUS/web-lab1>
+| Лабораторная | Ветка | Сайт на Netlify |
+| --- | --- | --- |
+| 1 — главная страница | [`lab1`](https://github.com/SKARPIUS/web-lab1/tree/lab1) | <https://food-construct-lab1.netlify.app/> |
+| 2 — страница «Собрать ланч» | [`lab2`](https://github.com/SKARPIUS/web-lab1/tree/lab2) | <https://food-construct-lab2.netlify.app/> |
+| 3 — форма заказа | [`lab3`](https://github.com/SKARPIUS/web-lab1/tree/lab3) | <https://food-construct-lab3.netlify.app/> |
+| 4 — блюда и подсчёт стоимости | [`lab4`](https://github.com/SKARPIUS/web-lab1/tree/lab4) | <https://food-construct-lab4.netlify.app/> |
+| 5 — фильтры и новые категории | [`lab5`](https://github.com/SKARPIUS/web-lab1/tree/lab5) | <https://food-construct-lab5.netlify.app/> |
+| 6 — комбо и уведомления | [`lab6`](https://github.com/SKARPIUS/web-lab1/tree/lab6) | <https://food-construct-lab6.netlify.app/> |
+
+Ветка `main` содержит итоговую версию со всеми лабораторными: <https://github.com/SKARPIUS/web-lab1> (GitHub Pages — <https://skarpius.github.io/web-lab1/>).
 
 ## Структура проекта
 
