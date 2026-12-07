@@ -1,0 +1,296 @@
+/* Стили страницы «Заказы» и модальных окон */
+
+.orders-title {
+    margin: 0 0 30px;
+    padding: 0;
+    font-size: 32px;
+    font-weight: 700;
+    color: #000000;
+}
+
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 18px;
+    color: #1a1a1a;
+}
+
+.orders-table th {
+    padding: 16px 12px;
+    border-bottom: 1px solid #000000;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: left;
+    vertical-align: bottom;
+}
+
+.orders-table td {
+    padding: 20px 12px;
+    border-bottom: 1px solid #e0e0e0;
+    vertical-align: top;
+    font-size: 18px;
+}
+
+.orders-table__number {
+    width: 60px;
+}
+
+.orders-table__date {
+    width: 210px;
+}
+
+.orders-table__cost {
+    width: 130px;
+}
+
+.orders-table__time {
+    width: 190px;
+}
+
+.orders-table__actions {
+    width: 120px;
+}
+
+.orders-table__actions-cell {
+    white-space: nowrap;
+}
+
+/* Кнопки-иконки в таблице */
+.orders-table__action {
+    padding: 4px;
+    border: none;
+    background-color: transparent;
+    color: #1a1a1a;
+    cursor: pointer;
+}
+
+.orders-table__action svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.orders-table__action:hover {
+    color: tomato;
+}
+
+.orders-empty {
+    margin: 30px 0 0;
+    padding: 0;
+    font-size: 20px;
+    color: #1a1a1a;
+}
+
+/* Модальные окна */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
+.modal__window {
+    width: 640px;
+    max-width: 100%;
+    max-height: 92vh;
+    padding: 0;
+    overflow-y: auto;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.modal__header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px 32px 16px;
+    border-bottom: 1px solid #e0e0e0;
+    background-color: #ffffff;
+}
+
+.modal__title {
+    margin: 0;
+    padding: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #000000;
+}
+
+.modal__close {
+    padding: 0 4px;
+    border: none;
+    background-color: transparent;
+    font-size: 30px;
+    line-height: 1;
+    color: #1a1a1a;
+    cursor: pointer;
+}
+
+.modal__close:hover {
+    color: tomato;
+}
+
+.modal__body {
+    padding: 20px 32px;
+}
+
+.modal__footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 16px 32px 24px;
+    border-top: 1px solid #e0e0e0;
+    background-color: #ffffff;
+}
+
+.modal__button {
+    padding: 10px 30px;
+    border: none;
+    border-radius: 10px;
+    background-color: #f1eee9;
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: #1a1a1a;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.modal__button:hover {
+    background-color: #e3ded6;
+}
+
+.modal__button--primary {
+    background-color: #339745;
+    color: #ffffff;
+}
+
+.modal__button--primary:hover {
+    background-color: #2b7f3a;
+}
+
+.modal__button--danger {
+    background-color: #b61616;
+    color: #ffffff;
+}
+
+.modal__button--danger:hover {
+    background-color: #971212;
+}
+
+/* Содержимое модальных окон */
+.modal__row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.modal__label {
+    font-size: 18px;
+    font-weight: 400;
+    color: #1a1a1a;
+}
+
+.modal__value {
+    font-size: 18px;
+    font-weight: 400;
+    color: #1a1a1a;
+}
+
+.modal__section {
+    margin: 16px 0 8px;
+    padding: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.modal__total {
+    margin: 18px 0 0;
+    padding: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #000000;
+}
+
+.modal__text {
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    color: #1a1a1a;
+}
+
+.modal__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.modal__input {
+    width: 100%;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid #767676;
+    border-radius: 2px;
+    background-color: #ffffff;
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 16px;
+    color: #1a1a1a;
+}
+
+.modal__textarea {
+    height: 70px;
+    padding: 8px 10px;
+    resize: vertical;
+}
+
+.modal__radio {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 18px;
+}
+
+@media (max-width: 700px) {
+    .orders-table {
+        font-size: 14px;
+    }
+
+    .orders-table th,
+    .orders-table td {
+        padding: 12px 8px;
+        font-size: 14px;
+    }
+
+    .orders-table__date,
+    .orders-table__time,
+    .orders-table__cost {
+        width: auto;
+    }
+
+    .modal__window {
+        padding: 20px 16px 18px;
+    }
+
+    .modal__row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}
