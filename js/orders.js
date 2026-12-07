@@ -485,5 +485,10 @@ loadDishes()
     .catch(function (error) {
         console.error(error);
         ordersEmpty.hidden = false;
-        showNotification('Не удалось загрузить список заказов');
+
+        if (!API_KEY) {
+            showNotification('Не указан ключ доступа к API. Добавьте его в файл js/config.js');
+        } else {
+            showNotification('Не удалось загрузить список заказов');
+        }
     });
