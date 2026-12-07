@@ -1,106 +1,94 @@
-/* Выбор блюд, подсчёт стоимости заказа и скрытые поля формы */
-const selectedDishes = {
-    soup: null,
-    main_course: null,
-    salad: null,
-    beverage: null,
-    dessert: null
-};
+/* Страница «Собрать ланч»: выбор блюд и панель перехода к оформлению */
+/* global ORDER_CATEGORIES, getOrderIds, saveOrderIds, getSelectedDishes, getComboError, showNotification, loadDishes */
+const orderPanel = document.querySelector('.order-panel');
+const orderPanelTotal = document.querySelector('.order-panel__total');
+const orderPanelLink = document.querySelector('.order-panel__link');
 
-const emptyDishTexts = {
-    soup: 'Блюдо не выбрано',
-    main_course: 'Блюдо не выбрано',
-    salad: 'Блюдо не выбрано',
-    beverage: 'Напиток не выбран',
-    dessert: 'Десерт не выбран'
-};
+let selectedIds = getOrderIds();
 
-const summaryElement = document.querySelector('.order-summary');
-const emptyElement = summaryElement.querySelector('.order-summary__empty');
-const totalElement = summaryElement.querySelector('[data-summary="total"]');
-const totalPriceElement = summaryElement.querySelector('.order-summary__total-price');
-
-/* Поиск блюда в массиве по data-атрибуту карточки */
-function findDish(keyword) {
-    return window.dishes.find(function (dish) {
-        return dish.keyword === keyword;
-    });
-}
-
-function getPriceText(price) {
-    return price + '₽';
-}
-
-function renderOrder() {
-    const chosenDishes = Object.keys(selectedDishes)
-        .map(function (category) {
-            return selectedDishes[category];
-        })
-        .filter(function (dish) {
-            return dish !== null;
+/* Подсветка выбранных карточек */
+function renderSelection() {
+    document.querySelectorAll('[data-dishes] .dish').forEach(function (card) {
+        const dish = window.dishes.find(function (item) {
+            return String(item.id) === card.dataset.id;
         });
 
-    const hasDishes = chosenDishes.length > 0;
-    let total = 0;
+        const isSelected = Boolean(dish) && selectedIds[dish.category] === dish.id;
 
-    emptyElement.hidden = hasDishes;
-
-    Object.keys(selectedDishes).forEach(function (category) {
-        const dish = selectedDishes[category];
-        const item = summaryElement.querySelector('[data-summary="' + category + '"]');
-        const dishElement = item.querySelector('.order-summary__dish');
-
-        item.hidden = !hasDishes;
-
-        if (dish) {
-            total = total + dish.price;
-            dishElement.textContent = dish.name + ' ' + getPriceText(dish.price);
-        } else {
-            dishElement.textContent = emptyDishTexts[category];
-        }
-    });
-
-    totalElement.hidden = !hasDishes;
-    totalPriceElement.textContent = getPriceText(total);
-
-    document.querySelectorAll('.dish').forEach(function (card) {
-        const dish = findDish(card.dataset.dish);
-        const isSelected = Boolean(dish) && selectedDishes[dish.category] === dish;
         card.classList.toggle('dish--selected', isSelected);
-    });
-
-    document.querySelectorAll('.order-form input[type="hidden"]').forEach(function (input) {
-        const dish = selectedDishes[input.name];
-        input.value = dish ? dish.keyword : '';
     });
 }
 
+/* Панель со стоимостью и ссылкой на оформление */
+function renderPanel() {
+    const dishes = getSelectedDishes(selectedIds);
+    const chosen = ORDER_CATEGORIES
+        .map(function (category) {
+            return dishes[category];
+        })
+        .filter(Boolean);
+
+    const total = chosen.reduce(function (sum, dish) {
+        return sum + dish.price;
+    }, 0);
+
+    orderPanel.hidden = chosen.length === 0;
+    orderPanelTotal.textContent = total + '₽';
+
+    const errorText = getComboError(dishes);
+    const isAvailable = errorText === null;
+
+    orderPanelLink.classList.toggle('order-panel__link--disabled', !isAvailable);
+}
+
+function updateMenu() {
+    renderSelection();
+    renderPanel();
+}
+
+/* Добавление блюда в заказ */
 document.addEventListener('click', function (event) {
     if (!(event.target instanceof Element)) {
         return;
     }
 
-    const button = event.target.closest('.dish__button');
+    const button = event.target.closest('[data-dishes] .dish__button');
+
     if (!button) {
         return;
     }
 
     const card = button.closest('.dish');
-    const dish = findDish(card.dataset.dish);
+    const dish = window.dishes.find(function (item) {
+        return String(item.id) === card.dataset.id;
+    });
+
     if (!dish) {
         return;
     }
 
-    selectedDishes[dish.category] = dish;
-    renderOrder();
+    selectedIds[dish.category] = dish.id;
+    saveOrderIds(selectedIds);
+    updateMenu();
 });
 
-/* Кнопка «Сбросить» очищает и выбранные блюда */
-document.querySelector('.order-form').addEventListener('reset', function () {
-    Object.keys(selectedDishes).forEach(function (category) {
-        selectedDishes[category] = null;
+/* Нельзя перейти к оформлению, пока состав не соответствует комбо */
+orderPanelLink.addEventListener('click', function (event) {
+    const errorText = getComboError(getSelectedDishes(selectedIds));
+
+    if (errorText) {
+        event.preventDefault();
+        showNotification(errorText);
+    }
+});
+
+/* Загружаем блюда и восстанавливаем заказ из localStorage */
+loadDishes()
+    .then(function () {
+        window.renderDishes();
+        selectedIds = getOrderIds();
+        updateMenu();
+    })
+    .catch(function (error) {
+        console.error(error);
     });
-    renderOrder();
-});
-
-renderOrder();

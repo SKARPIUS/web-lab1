@@ -13,6 +13,7 @@
 | 5 — фильтры и новые категории | [`lab5`](https://github.com/SKARPIUS/web-lab1/tree/lab5) | <https://food-construct-lab5.netlify.app/> |
 | 6 — комбо и уведомления | [`lab6`](https://github.com/SKARPIUS/web-lab1/tree/lab6) | <https://food-construct-lab6.netlify.app/> |
 | 7 — загрузка блюд через API | [`lab7`](https://github.com/SKARPIUS/web-lab1/tree/lab7) | <https://food-construct-lab7.netlify.app/> |
+| 8 — оформление заказа | [`lab8`](https://github.com/SKARPIUS/web-lab1/tree/lab8) | <https://food-construct-lab8.netlify.app/> |
 
 Ветка `main` содержит итоговую версию со всеми лабораторными: <https://github.com/SKARPIUS/web-lab1> (GitHub Pages — <https://skarpius.github.io/web-lab1/>).
 
@@ -21,17 +22,22 @@
 ```
 lab1/
 ├── index.html          # главная страница (лабораторная работа 1)
-├── menu.html           # страница «Собрать ланч» (лабораторные работы 2–4)
+├── menu.html           # страница «Собрать ланч» (лабораторные работы 2–8)
+├── checkout.html       # страница «Оформить заказ» (лабораторная работа 8)
 ├── orders.html         # страница «Заказы» (заглушка для следующих работ)
 ├── css/
 │   ├── style.css       # общие стили сайта
-│   └── menu.css        # стили страницы «Собрать ланч» и формы заказа
+│   └── menu.css        # стили страниц «Собрать ланч» и «Оформить заказ»
 ├── js/
-│   ├── api.js          # загрузка блюд с API (функция loadDishes)
-│   ├── render.js       # вывод карточек блюд на страницу
-│   ├── order.js        # выбор блюд и подсчёт стоимости заказа
+│   ├── config.js       # адрес API и персональный ключ доступа
+│   ├── storage.js      # выбранные блюда в localStorage
+│   ├── api.js          # загрузка блюд с API (loadDishes)
+│   ├── combo.js        # проверка состава заказа
+│   ├── notification.js # уведомления
+│   ├── render.js       # вывод карточек блюд
 │   ├── filters.js      # фильтрация блюд по категориям
-│   └── validate.js     # проверка состава ланча и уведомления
+│   ├── order.js        # страница «Собрать ланч»
+│   └── checkout.js     # страница «Оформить заказ»
 ├── api.json            # данные о блюдах в формате API
 ├── images/
 │   ├── 1683967488_d49474.jpg      # фото блюд на главной
@@ -198,6 +204,29 @@ python -m http.server 8000
 | Фильтрация, выбор, стоимость, проверка состава работают | `js/filters.js`, `js/order.js`, `js/validate.js` |
 
 В качестве источника данных используется файл `api.json` в корне сайта (так требовалось в объявлении: публичные URL API не работают). Чтобы загрузить данные с другого адреса, достаточно поменять константу `DISHES_API_URL` в `js/api.js`.
+
+## Лабораторная работа 8: сохранение заказа и оформление
+
+| Требование | Где реализовано |
+| --- | --- |
+| Выбранные блюда в `localStorage`, только идентификаторы | `js/storage.js`, ключ `order` |
+| Страница «Оформить заказ» и ссылка в меню | `checkout.html`, пункт «Оформить заказ» |
+| Раздел «Состав заказа» с карточками и кнопкой «Удалить» | `checkout.html` + `js/checkout.js` |
+| Данные блюд загружаются с сервера | `js/api.js` (`loadDishes`) |
+| Пустой заказ: текст со ссылкой на «Собрать ланч» | `.order-composition__empty` |
+| Форма оформления заказа | `checkout.html` (`form.order-form`) |
+| Состав заказа и стоимость в левой части формы | `.order-summary` |
+| «Не выбран»/«Не выбрано» и пересчёт стоимости при удалении | `renderSummary()` в `js/checkout.js` |
+| Проверка комбо перед отправкой | `js/combo.js` + `getComboError()` |
+| Панель со стоимостью и ссылкой на оформление | `.order-panel` на `menu.html` |
+| Панель скрыта при пустом заказе, ссылка недоступна неполному комбо | `renderPanel()` в `js/order.js` |
+| `position: sticky` у панели | `css/menu.css` |
+| Учёт сохранённого заказа при открытии «Собрать ланч» | выбор из `localStorage` при загрузке |
+| Отправка заказа через `fetch` | `sendOrder()` в `js/checkout.js` |
+| Уведомление об ошибке отправки | `showNotification()` |
+| Очистка `localStorage` после успешного заказа | `clearOrderIds()` |
+
+Для отправки заказа нужен персональный ключ API: впишите его в `js/config.js` в константу `API_KEY` (ключ выдаётся в СДО Московского Политеха).
 
 ## Публикация сайта
 

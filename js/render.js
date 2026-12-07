@@ -7,19 +7,19 @@ function getDishImage(dish) {
     return 'images/menu/' + dish.image + '.jpg';
 }
 
-function createDishMarkup(dish) {
+function createDishMarkup(dish, buttonText) {
     return `
-        <div class="dish" data-dish="${dish.keyword}">
+        <div class="dish" data-dish="${dish.keyword}" data-id="${dish.id}">
             <img class="dish__image" src="${getDishImage(dish)}" alt="${dish.name}" width="900" height="900">
             <p class="dish__price">${dish.price}&#160;₽</p>
             <p class="dish__name">${dish.name}</p>
             <p class="dish__weight">${dish.count}</p>
-            <button class="dish__button" type="button">Добавить</button>
+            <button class="dish__button" type="button">${buttonText}</button>
         </div>
     `;
 }
 
-/* Функция доступна остальным скриптам страницы */
+/* Карточки меню на странице «Собрать ланч» */
 window.renderDishes = function () {
     document.querySelectorAll('[data-dishes]').forEach(function (container) {
         const category = container.dataset.dishes;
@@ -35,7 +35,16 @@ window.renderDishes = function () {
         container.innerHTML = '';
 
         categoryDishes.forEach(function (dish) {
-            container.insertAdjacentHTML('beforeend', createDishMarkup(dish));
+            container.insertAdjacentHTML('beforeend', createDishMarkup(dish, 'Добавить'));
         });
+    });
+};
+
+/* Карточки выбранных блюд на странице «Оформить заказ» */
+window.renderOrderCards = function (container, dishes) {
+    container.innerHTML = '';
+
+    dishes.forEach(function (dish) {
+        container.insertAdjacentHTML('beforeend', createDishMarkup(dish, 'Удалить'));
     });
 };
