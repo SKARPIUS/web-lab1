@@ -276,4 +276,62 @@
     }
 }
 
+/* Сводка выбранных блюд в разделе «Ваш заказ» */
+.order-summary {
+    margin: 0 0 30px;
+}
+
+.order-summary__empty {
+    margin: 0;
+    padding: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: #000000;
+}
+
+.order-summary__item {
+    margin-top: 26px;
+}
+
+.order-summary__category {
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #000000;
+}
+
+.order-summary__dish {
+    margin: 6px 0 0;
+    padding: 0;
+    font-size: 20px;
+    font-weight: 400;
+    color: #1a1a1a;
+}
+
+.order-summary__total {
+    margin-top: 30px;
+}
+
+.order-summary__total-label {
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #000000;
+}
+
+.order-summary__total-price {
+    margin: 4px 0 0;
+    padding: 0;
+    font-size: 32px;
+    font-weight: 400;
+    color: #000000;
+}
+
+/* Выбранное блюдо выделяется такой же рамкой, как при наведении */
+.dish--selected {
+    border: 2px solid tomato;
+}
+
 

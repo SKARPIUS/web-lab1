@@ -24,83 +24,17 @@
     <main class="main">
         <section class="menu-section">
             <h2 class="section-title">Выберите суп</h2>
-            <div class="dishes">
-                <div class="dish">
-                    <img class="dish__image" src="images/menu/soups/gazpacho.jpg" alt="Гаспачо с гренками" width="900" height="900">
-                    <p class="dish__price">195&#160;₽</p>
-                    <p class="dish__name">Гаспачо</p>
-                    <p class="dish__weight">350&#160;г</p>
-                    <button class="dish__button" type="button">Добавить</button>
-                </div>
-                <div class="dish">
-                    <img class="dish__image" src="images/menu/soups/mushroom_soup.jpg" alt="Грибной суп-пюре с шампиньонами" width="900" height="900">
-                    <p class="dish__price">185&#160;₽</p>
-                    <p class="dish__name">Грибной суп-пюре</p>
-                    <p class="dish__weight">330&#160;г</p>
-                    <button class="dish__button" type="button">Добавить</button>
-                </div>
-                <div class="dish">
-                    <img class="dish__image" src="images/menu/soups/norwegian_soup.jpg" alt="Норвежский суп с лососем" width="900" height="900">
-                    <p class="dish__price">270&#160;₽</p>
-                    <p class="dish__name">Норвежский суп</p>
-                    <p class="dish__weight">330&#160;г</p>
-                    <button class="dish__button" type="button">Добавить</button>
-                </div>
-            </div>
+            <div class="dishes" data-dishes="soup"></div>
         </section>
 
         <section class="menu-section">
             <h2 class="section-title">Выберите главное блюдо</h2>
-            <div class="dishes">
-                <div class="dish">
-                    <img class="dish__image" src="images/menu/main/friedpotatoeswithmushrooms1.jpg" alt="Жареная картошка с грибами" width="900" height="900">
-                    <p class="dish__price">150&#160;₽</p>
-                    <p class="dish__name">Жареная картошка с грибами</p>
-                    <p class="dish__weight">250&#160;г</p>
-                    <button class="dish__button" type="button">Добавить</button>
-                </div>
-                <div class="dish">
-                    <img class="dish__image" src="images/menu/main/lasagna.jpg" alt="Лазанья с томатным соусом" width="900" height="900">
-                    <p class="dish__price">385&#160;₽</p>
-                    <p class="dish__name">Лазанья</p>
-                    <p class="dish__weight">310&#160;г</p>
-                    <button class="dish__button" type="button">Добавить</button>
-                </div>
-                <div class="dish">
-                    <img class="dish__image" src="images/menu/main/chickencutletsandmashedpotatoes.jpg" alt="Котлеты из курицы с картофельным пюре" width="900" height="900">
-                    <p class="dish__price">225&#160;₽</p>
-                    <p class="dish__name">Котлеты из курицы с картофельным пюре</p>
-                    <p class="dish__weight">280&#160;г</p>
-                    <button class="dish__button" type="button">Добавить</button>
-                </div>
-            </div>
+            <div class="dishes" data-dishes="main_course"></div>
         </section>
 
         <section class="menu-section">
             <h2 class="section-title">Выберите напиток</h2>
-            <div class="dishes">
-                <div class="dish">
-                    <img class="dish__image" src="images/menu/beverages/orangejuice.jpg" alt="Апельсиновый сок" width="900" height="900">
-                    <p class="dish__price">120&#160;₽</p>
-                    <p class="dish__name">Апельсиновый сок</p>
-                    <p class="dish__weight">300&#160;мл</p>
-                    <button class="dish__button" type="button">Добавить</button>
-                </div>
-                <div class="dish">
-                    <img class="dish__image" src="images/menu/beverages/applejuice.jpg" alt="Яблочный сок" width="900" height="900">
-                    <p class="dish__price">90&#160;₽</p>
-                    <p class="dish__name">Яблочный сок</p>
-                    <p class="dish__weight">300&#160;мл</p>
-                    <button class="dish__button" type="button">Добавить</button>
-                </div>
-                <div class="dish">
-                    <img class="dish__image" src="images/menu/beverages/carrotjuice.jpg" alt="Морковный сок" width="900" height="900">
-                    <p class="dish__price">110&#160;₽</p>
-                    <p class="dish__name">Морковный сок</p>
-                    <p class="dish__weight">300&#160;мл</p>
-                    <button class="dish__button" type="button">Добавить</button>
-                </div>
-            </div>
+            <div class="dishes" data-dishes="beverage"></div>
         </section>
     </main>
 
@@ -110,40 +44,38 @@
             <div class="order-form__block">
                 <h3 class="order-form__subtitle">Ваш заказ</h3>
 
-                <div class="field">
-                    <label class="field__label" for="order-soup">Суп</label>
-                    <select class="field__control" id="order-soup" name="soup" required>
-                        <option value="">-- Выберите суп --</option>
-                        <option value="gaspacho">Гаспачо</option>
-                        <option value="mushroom_soup">Грибной суп-пюре</option>
-                        <option value="norwegian_soup">Норвежский суп</option>
-                    </select>
-                </div>
+                <div class="order-summary">
+                    <p class="order-summary__empty">Ничего не выбрано</p>
 
-                <div class="field">
-                    <label class="field__label" for="order-main">Главное блюдо</label>
-                    <select class="field__control" id="order-main" name="main_course" required>
-                        <option value="">-- Выберите главное блюдо --</option>
-                        <option value="fried_potatoes_with_mushrooms">Жареная картошка с грибами</option>
-                        <option value="lasagna">Лазанья</option>
-                        <option value="chicken_cutlets_with_mashed_potatoes">Котлеты из курицы с картофельным пюре</option>
-                    </select>
-                </div>
+                    <div class="order-summary__item" data-summary="soup" hidden>
+                        <p class="order-summary__category">Суп</p>
+                        <p class="order-summary__dish"></p>
+                    </div>
 
-                <div class="field">
-                    <label class="field__label" for="order-drink">Напиток</label>
-                    <select class="field__control" id="order-drink" name="beverage" required>
-                        <option value="">-- Выберите напиток --</option>
-                        <option value="orange_juice">Апельсиновый сок</option>
-                        <option value="apple_juice">Яблочный сок</option>
-                        <option value="carrot_juice">Морковный сок</option>
-                    </select>
+                    <div class="order-summary__item" data-summary="main_course" hidden>
+                        <p class="order-summary__category">Главное блюдо</p>
+                        <p class="order-summary__dish"></p>
+                    </div>
+
+                    <div class="order-summary__item" data-summary="beverage" hidden>
+                        <p class="order-summary__category">Напиток</p>
+                        <p class="order-summary__dish"></p>
+                    </div>
+
+                    <div class="order-summary__total" data-summary="total" hidden>
+                        <p class="order-summary__total-label">Стоимость заказа</p>
+                        <p class="order-summary__total-price"></p>
+                    </div>
                 </div>
 
                 <div class="field">
                     <label class="field__label" for="order-comment">Комментарии к заказу</label>
                     <textarea class="field__control field__control--textarea" id="order-comment" name="comment" rows="5"></textarea>
                 </div>
+
+                <input type="hidden" name="soup" value="">
+                <input type="hidden" name="main_course" value="">
+                <input type="hidden" name="beverage" value="">
             </div>
 
             <div class="order-form__block">
@@ -204,5 +136,9 @@
     <footer class="footer" id="contacts">
         <p class="footer__text">Позвонить нам <a class="footer__link" href="tel:+70000000000">+7-000-000-00-00</a></p>
     </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/order.js"></script>
 </body>
 </html>
