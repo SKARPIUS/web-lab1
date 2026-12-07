@@ -86,6 +86,29 @@ python -m http.server 8000
 | Адаптивность страницы «Собрать ланч» ≤800px и ≤600px | `css/menu.css` |
 | Адаптивность главной страницы ≤800px, ≤600px, ≤400px | `css/style.css` |
 
+## Лабораторная работа 3: форма заказа
+
+Форма расположена на странице «Собрать ланч» после блока `main`, стили — в `css/menu.css`.
+
+| Требование | Где реализовано |
+| --- | --- |
+| Блок с заголовком и формой после `main` | `section.order` + `h2.order__title` + `form.order-form` |
+| Форма делится на два блока | `div.order-form__block` — «Ваш заказ» и «Ваши данные» |
+| Заголовки блоков | `h3.order-form__subtitle` |
+| `label` + `select` для супа, главного блюда и напитка | `#order-soup`, `#order-main`, `#order-drink` |
+| Опция по умолчанию с пустым `value` | `-- Выберите суп --` и т. п. |
+| Логичные английские `value` у остальных опций | `gaspacho`, `lasagna`, `orange_juice`… |
+| Все селекты обязательны | атрибут `required` |
+| `label` + `textarea` для комментария | `#order-comment` |
+| `label` + поля имени, email, телефона, адреса | `#client-name`, `#client-email`, `#client-phone`, `#client-address` (все `required`) |
+| Чекбокс подписки, выбран по умолчанию | `#client-subscribe`, `checked` |
+| Переключатели времени доставки с `fieldset` + `legend` | `fieldset.field--radio`, `name="delivery_time"` |
+| Поле времени: 07:00–23:00, шаг 5 минут | `min="07:00" max="23:00" step="300"` |
+| Кнопки «Сбросить» (`reset`) и «Отправить» (`submit`) | `.order-form__buttons` |
+| Отправка методом POST на httpbin.org/post | `action="https://httpbin.org/post" method="post"` |
+| Все `label` связаны с полями | атрибут `for` у каждого `label` |
+| Повторение макета: колонки, шрифты, ширина/высота полей, кнопки | `css/menu.css`, блок «Форма заказа» |
+
 ## Публикация сайта
 
 Сайт опубликован в двух местах:

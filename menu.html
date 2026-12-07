@@ -104,6 +104,103 @@
         </section>
     </main>
 
+    <section class="order">
+        <h2 class="order__title">Сделать заказ</h2>
+        <form class="order-form" action="https://httpbin.org/post" method="post">
+            <div class="order-form__block">
+                <h3 class="order-form__subtitle">Ваш заказ</h3>
+
+                <div class="field">
+                    <label class="field__label" for="order-soup">Суп</label>
+                    <select class="field__control" id="order-soup" name="soup" required>
+                        <option value="">-- Выберите суп --</option>
+                        <option value="gaspacho">Гаспачо</option>
+                        <option value="mushroom_soup">Грибной суп-пюре</option>
+                        <option value="norwegian_soup">Норвежский суп</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label class="field__label" for="order-main">Главное блюдо</label>
+                    <select class="field__control" id="order-main" name="main_course" required>
+                        <option value="">-- Выберите главное блюдо --</option>
+                        <option value="fried_potatoes_with_mushrooms">Жареная картошка с грибами</option>
+                        <option value="lasagna">Лазанья</option>
+                        <option value="chicken_cutlets_with_mashed_potatoes">Котлеты из курицы с картофельным пюре</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label class="field__label" for="order-drink">Напиток</label>
+                    <select class="field__control" id="order-drink" name="beverage" required>
+                        <option value="">-- Выберите напиток --</option>
+                        <option value="orange_juice">Апельсиновый сок</option>
+                        <option value="apple_juice">Яблочный сок</option>
+                        <option value="carrot_juice">Морковный сок</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label class="field__label" for="order-comment">Комментарии к заказу</label>
+                    <textarea class="field__control field__control--textarea" id="order-comment" name="comment" rows="5"></textarea>
+                </div>
+            </div>
+
+            <div class="order-form__block">
+                <h3 class="order-form__subtitle">Ваши данные</h3>
+
+                <div class="field">
+                    <label class="field__label" for="client-name">Имя</label>
+                    <input class="field__control" type="text" id="client-name" name="name" required>
+                </div>
+
+                <div class="field">
+                    <label class="field__label" for="client-email">Email</label>
+                    <input class="field__control" type="email" id="client-email" name="email" required>
+                </div>
+
+                <div class="field field--checkbox">
+                    <input class="field__checkbox" type="checkbox" id="client-subscribe" name="subscribe" value="yes" checked>
+                    <label class="field__checkbox-label" for="client-subscribe">Получать информацию о скидках и акциях</label>
+                </div>
+
+                <div class="field">
+                    <label class="field__label" for="client-phone">Номер телефона</label>
+                    <input class="field__control" type="tel" id="client-phone" name="phone" required>
+                </div>
+
+                <div class="field">
+                    <label class="field__label" for="client-address">Адрес доставки</label>
+                    <input class="field__control" type="text" id="client-address" name="address" required>
+                    <p class="field__hint">Доставка осуществляется только по Москве</p>
+                </div>
+
+                <fieldset class="field field--radio">
+                    <legend class="field__label">Время доставки:</legend>
+                    <div class="field__radio">
+                        <input class="field__radio-input" type="radio" id="delivery-asap" name="delivery_time" value="asap" required>
+                        <label class="field__radio-label" for="delivery-asap">Как можно скорее</label>
+                    </div>
+                    <div class="field__radio">
+                        <input class="field__radio-input" type="radio" id="delivery-by-time" name="delivery_time" value="by_time">
+                        <label class="field__radio-label" for="delivery-by-time">К указанному времени</label>
+                    </div>
+                </fieldset>
+
+                <div class="field">
+                    <label class="field__label" for="client-time">Укажите время доставки</label>
+                    <input class="field__control field__control--time" type="time" id="client-time" name="time" min="07:00" max="23:00" step="300">
+                    <p class="field__hint">Доступное время доставки с 7:00 до 23:00</p>
+                </div>
+
+                <div class="order-form__buttons">
+                    <button class="order-form__button" type="reset">Сбросить</button>
+                    <button class="order-form__button" type="submit">Отправить</button>
+                </div>
+            </div>
+        </form>
+    </section>
+
     <footer class="footer" id="contacts">
         <p class="footer__text">Позвонить нам <a class="footer__link" href="tel:+70000000000">+7-000-000-00-00</a></p>
     </footer>
