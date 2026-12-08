@@ -179,6 +179,51 @@ body {
     color: tomato;
 }
 
+/* Переключатель источника данных */
+.source-switch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0 0;
+    padding: 0;
+}
+
+.source-switch__label {
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 14px;
+    color: #808080;
+}
+
+.source-switch__button {
+    padding: 4px 14px;
+    border: 1px solid #d0d0d0;
+    border-radius: 20px;
+    background-color: #ffffff;
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 14px;
+    color: #1a1a1a;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.source-switch__button:hover {
+    border-color: tomato;
+    color: tomato;
+}
+
+.source-switch__button.active {
+    border-color: tomato;
+    background-color: tomato;
+    color: #ffffff;
+}
+
+.source-switch__status {
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 14px;
+    color: #808080;
+}
+
 /* Адаптивность: планшеты */
 @media (max-width: 800px) {
     .nav {

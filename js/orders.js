@@ -1,5 +1,5 @@
 /* Страница «Заказы»: история, просмотр, редактирование и удаление заказов */
-/* global API_URL, API_KEY, loadDishes, showNotification */
+/* global API_KEY, loadDishes, showNotification, getDataSource, setSourceStatus, getOrders, updateOrder, deleteOrder */
 
 const ordersBody = document.getElementById('orders-body');
 const ordersEmpty = document.querySelector('.orders-empty');
@@ -88,34 +88,25 @@ function getDeliveryText(order) {
     return 'Как можно скорее (с 07:00 до 23:00)';
 }
 
-/* ---------- Работа с API ---------- */
+/* ---------- Работа с API или локальными данными ---------- */
 
-function getApiUrl(path) {
-    return API_URL + path + '?api_key=' + encodeURIComponent(API_KEY);
-}
-
-async function apiRequest(path, options) {
-    const response = await fetch(getApiUrl(path), options || {});
-
-    if (!response.ok) {
-        throw new Error('Сервер вернул ошибку: ' + response.status);
-    }
-
-    return response.json();
-}
+let ordersSource = 'local';
 
 async function refreshOrders() {
-    if (!API_KEY) {
-        throw new Error('Не указан ключ доступа к API');
-    }
+    const result = await getOrders();
 
-    const data = await apiRequest('/labs/api/orders');
+    ordersSource = result.source;
+    setSourceStatus(result.source === 'api' ? 'API' : 'локальные данные');
 
-    orders = data.slice().sort(function (first, second) {
+    orders = result.data.slice().sort(function (first, second) {
         return new Date(second.created_at) - new Date(first.created_at);
     });
 
     renderOrders();
+
+    if (result.fallback) {
+        showNotification('API недоступен — показаны заказы, сохранённые локально');
+    }
 }
 
 /* ---------- Таблица заказов ---------- */
@@ -397,13 +388,7 @@ function showEdit(order) {
             }
 
             try {
-                await apiRequest('/labs/api/orders/' + order.id, {
-                    method: 'PUT',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(data)
-                });
+                await updateOrder(order.id, data, ordersSource);
 
                 modal.modal.remove();
                 showNotification('Заказ успешно изменён');
@@ -431,9 +416,7 @@ function showDelete(order) {
         }),
         createButton('Да', 'modal__button--danger', async function () {
             try {
-                await apiRequest('/labs/api/orders/' + order.id, {
-                    method: 'DELETE'
-                });
+                await deleteOrder(order.id, ordersSource);
 
                 modal.modal.remove();
                 showNotification('Заказ удалён');
@@ -486,8 +469,8 @@ loadDishes()
         console.error(error);
         ordersEmpty.hidden = false;
 
-        if (!API_KEY) {
-            showNotification('Не указан ключ доступа к API. Добавьте его в файл js/config.js');
+        if (getDataSource() === 'api' && !API_KEY) {
+            showNotification('Для режима API нужен ключ доступа. Добавьте его в файл js/config.js');
         } else {
             showNotification('Не удалось загрузить список заказов');
         }

@@ -1,5 +1,5 @@
 /* Страница «Оформить заказ» */
-/* global ORDER_CATEGORIES, getOrderIds, saveOrderIds, clearOrderIds, getSelectedDishes, getComboError, showNotification, loadDishes, API_URL, API_KEY */
+/* global ORDER_CATEGORIES, getOrderIds, saveOrderIds, clearOrderIds, getSelectedDishes, getComboError, showNotification, loadDishes, API_KEY, getDataSource, setSourceStatus, createOrder */
 const orderCardsContainer = document.querySelector('#order-dishes');
 const emptyOrderMessage = document.querySelector('.order-composition__empty');
 const orderSummary = document.querySelector('.order-summary');
@@ -127,24 +127,6 @@ function buildOrderData() {
     return data;
 }
 
-async function sendOrder(data) {
-    const url = API_URL + '/labs/api/orders?api_key=' + encodeURIComponent(API_KEY);
-
-    const response = await fetch(url, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(data)
-    });
-
-    if (!response.ok) {
-        throw new Error('Сервер вернул ошибку: ' + response.status);
-    }
-
-    return response.json();
-}
-
 /* Проверка состава перед отправкой */
 function checkCombo(event) {
     const errorText = getComboError(getSelectedDishes(checkoutIds));
@@ -157,30 +139,33 @@ function checkCombo(event) {
     return errorText === null;
 }
 
-checkoutForm.addEventListener('submit', function (event) {
+checkoutForm.addEventListener('submit', async function (event) {
     event.preventDefault();
 
     if (!checkCombo(event)) {
         return;
     }
 
-    if (!API_KEY) {
-        showNotification('Не указан ключ доступа к API. Добавьте его в файл js/config.js');
+    if (getDataSource() === 'api' && !API_KEY) {
+        showNotification('Для режима API нужен ключ доступа. Добавьте его в файл js/config.js');
         return;
     }
 
-    sendOrder(buildOrderData())
-        .then(function () {
-            clearOrderIds();
-            checkoutIds = getOrderIds();
-            renderCheckout();
-            checkoutForm.reset();
-            showNotification('Заказ успешно оформлен');
-        })
-        .catch(function (error) {
-            console.error(error);
-            showNotification('Не удалось оформить заказ. Попробуйте ещё раз позже');
-        });
+    try {
+        const result = await createOrder(buildOrderData());
+
+        clearOrderIds();
+        checkoutIds = getOrderIds();
+        renderCheckout();
+        checkoutForm.reset();
+        setSourceStatus(result.source === 'api' ? 'API' : 'локальные данные');
+        showNotification(result.source === 'api'
+            ? 'Заказ успешно оформлен'
+            : 'API недоступен — заказ сохранён в локальном режиме');
+    } catch (error) {
+        console.error(error);
+        showNotification('Не удалось оформить заказ. Попробуйте ещё раз позже');
+    }
 });
 
 /* Проверка состава до проверки обязательных полей браузером */
