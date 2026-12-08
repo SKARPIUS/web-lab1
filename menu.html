@@ -1,30 +1,43 @@
+<!--
+    Страница «Собрать ланч» — пока заглушка.
+    Нужна для лабораторной №1, чтобы пункт меню «Собрать ланч» вёл на существующую
+    страницу сайта, а не на битую ссылку. Настоящее меню с блюдами появится в лабе 2.
+    Шапка и футер такие же, как на главной, — их можно копировать на новые страницы.
+-->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Собрать ланч — Food Construct</title>
+
+    <!-- Тот же шрифт и те же стили, что на главной странице -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <!-- Шапка: заголовок и меню, как на index.html -->
     <header class="header">
         <h1 class="header__title">Food Construct</h1>
         <nav class="nav">
+            <!-- С этой страницы ссылки ведут обратно на главную (index.html) -->
             <a class="nav__link" href="index.html">О нас</a>
             <a class="nav__link" href="menu.html">Собрать ланч</a>
             <a class="nav__link" href="orders.html">Заказы</a>
+            <!-- Якорь на футер этой же страницы -->
             <a class="nav__link" href="index.html#contacts">Контакты</a>
         </nav>
     </header>
 
+    <!-- Основное содержимое заглушки -->
     <main class="main">
         <h2 class="section-title">Собрать ланч</h2>
         <p class="text">На этой странице вы сможете выбрать суп, горячее блюдо, салат и напиток и добавить их в свой ланч. Страница находится в разработке.</p>
     </main>
 
+    <!-- Футер с контактами (тот же, что на главной) -->
     <footer class="footer" id="contacts">
         <p class="footer__text">Позвонить нам <a class="footer__link" href="tel:+70000000000">+7-000-000-00-00</a></p>
     </footer>
