@@ -2,36 +2,76 @@
 <html lang="ru">
 <head>
     <meta charset="utf-8">
+
+    <!--
+        Лабораторная работа № 2 — страница «Собрать ланч».
+        Здесь находится меню компании: три секции (супы, главные блюда, напитки),
+        в каждой — карточки блюд с картинкой, ценой, названием, весом и кнопкой «Добавить».
+
+        Файлы:
+            menu.html      — разметка этой страницы
+            css/style.css  — общие стили сайта (шапка, меню, футер)
+            css/menu.css   — стили только этой страницы: сетка карточек, карточка, кнопка
+
+        Важно: у каждой страницы свой «активный» пункт меню — здесь класс active стоит
+        на ссылке «Собрать ланч», потому что мы находимся на этой странице.
+    -->
+
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Собрать ланч — Food Construct</title>
+
+    <!-- Тот же шрифт, что на главной странице -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Сначала общие стили сайта, потом стили этой страницы.
+         Порядок важен: правила из menu.css идут позже и могут уточнять общие. -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/menu.css">
 </head>
 <body>
+    <!-- Шапка сайта — такая же, как на главной -->
     <header class="header">
         <h1 class="header__title">Food Construct</h1>
         <nav class="nav">
+            <!-- Ссылки на другие страницы: обратно на главную и на «Заказы» -->
             <a class="nav__link" href="index.html">О нас</a>
+            <!-- Текущая страница: класс active делает пункт цветным -->
             <a class="nav__link active" href="menu.html">Собрать ланч</a>
             <a class="nav__link" href="orders.html">Заказы</a>
+            <!-- «Контакты» ведут к футеру главной страницы по якорю -->
             <a class="nav__link" href="index.html#contacts">Контакты</a>
         </nav>
     </header>
 
+    <!-- Основное содержимое: три секции меню -->
     <main class="main">
+
+        <!-- ================= СЕКЦИЯ 1. СУПЫ ================= -->
         <section class="menu-section">
             <h2 class="section-title">Выберите суп</h2>
+
+            <!-- div.dishes — сетка блюд (grid, 3 колонки, описана в css/menu.css).
+                 Внутри каждой карточки: картинка, цена, название, вес, кнопка. -->
             <div class="dishes">
+
+                <!-- Одна карточка блюда (div.dish — flex-контейнер, вертикальный) -->
                 <div class="dish">
+                    <!-- Картинка блюда: растягивается на ширину карточки, скруглённые углы заданы в CSS.
+                         width/height — размеры файла, alt — описание для доступности -->
                     <img class="dish__image" src="images/menu/soups/gazpacho.jpg" alt="Гаспачо с гренками" width="900" height="900">
+                    <!-- Цена: крупнее остальных подписей -->
                     <p class="dish__price">195&#160;₽</p>
+                    <!-- Название блюда -->
                     <p class="dish__name">Гаспачо</p>
+                    <!-- Вес или объём: серый, мельче -->
                     <p class="dish__weight">350&#160;г</p>
+                    <!-- Кнопка. type="button" — чтобы она не отправляла форму (формы на этой странице нет) -->
                     <button class="dish__button" type="button">Добавить</button>
                 </div>
+
+                <!-- Вторая карточка: структура такая же, меняются картинка и тексты -->
                 <div class="dish">
                     <img class="dish__image" src="images/menu/soups/mushroom_soup.jpg" alt="Грибной суп-пюре с шампиньонами" width="900" height="900">
                     <p class="dish__price">185&#160;₽</p>
@@ -39,6 +79,8 @@
                     <p class="dish__weight">330&#160;г</p>
                     <button class="dish__button" type="button">Добавить</button>
                 </div>
+
+                <!-- Третья карточка -->
                 <div class="dish">
                     <img class="dish__image" src="images/menu/soups/norwegian_soup.jpg" alt="Норвежский суп с лососем" width="900" height="900">
                     <p class="dish__price">270&#160;₽</p>
@@ -49,8 +91,11 @@
             </div>
         </section>
 
+        <!-- ================= СЕКЦИЯ 2. ГЛАВНЫЕ БЛЮДА ================= -->
         <section class="menu-section">
             <h2 class="section-title">Выберите главное блюдо</h2>
+
+            <!-- Такая же сетка, как у супов: те же классы, поэтому и стили те же -->
             <div class="dishes">
                 <div class="dish">
                     <img class="dish__image" src="images/menu/main/friedpotatoeswithmushrooms1.jpg" alt="Жареная картошка с грибами" width="900" height="900">
@@ -59,6 +104,7 @@
                     <p class="dish__weight">250&#160;г</p>
                     <button class="dish__button" type="button">Добавить</button>
                 </div>
+
                 <div class="dish">
                     <img class="dish__image" src="images/menu/main/lasagna.jpg" alt="Лазанья с томатным соусом" width="900" height="900">
                     <p class="dish__price">385&#160;₽</p>
@@ -66,7 +112,10 @@
                     <p class="dish__weight">310&#160;г</p>
                     <button class="dish__button" type="button">Добавить</button>
                 </div>
+
                 <div class="dish">
+                    <!-- У этой карточки название длинное и занимает две строки —
+                         именно на ней проверяется выравнивание кнопок (см. комментарий в menu.css) -->
                     <img class="dish__image" src="images/menu/main/chickencutletsandmashedpotatoes.jpg" alt="Котлеты из курицы с картофельным пюре" width="900" height="900">
                     <p class="dish__price">225&#160;₽</p>
                     <p class="dish__name">Котлеты из курицы с картофельным пюре</p>
@@ -76,8 +125,10 @@
             </div>
         </section>
 
+        <!-- ================= СЕКЦИЯ 3. НАПИТКИ ================= -->
         <section class="menu-section">
             <h2 class="section-title">Выберите напиток</h2>
+
             <div class="dishes">
                 <div class="dish">
                     <img class="dish__image" src="images/menu/beverages/orangejuice.jpg" alt="Апельсиновый сок" width="900" height="900">
@@ -86,6 +137,7 @@
                     <p class="dish__weight">300&#160;мл</p>
                     <button class="dish__button" type="button">Добавить</button>
                 </div>
+
                 <div class="dish">
                     <img class="dish__image" src="images/menu/beverages/applejuice.jpg" alt="Яблочный сок" width="900" height="900">
                     <p class="dish__price">90&#160;₽</p>
@@ -93,6 +145,7 @@
                     <p class="dish__weight">300&#160;мл</p>
                     <button class="dish__button" type="button">Добавить</button>
                 </div>
+
                 <div class="dish">
                     <img class="dish__image" src="images/menu/beverages/carrotjuice.jpg" alt="Морковный сок" width="900" height="900">
                     <p class="dish__price">110&#160;₽</p>
@@ -104,6 +157,8 @@
         </section>
     </main>
 
+    <!-- Футер с контактами — такой же, как на главной.
+         id="contacts" нужен, чтобы ссылка «Контакты» из меню вела на него. -->
     <footer class="footer" id="contacts">
         <p class="footer__text">Позвонить нам <a class="footer__link" href="tel:+70000000000">+7-000-000-00-00</a></p>
     </footer>
