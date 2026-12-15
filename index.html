@@ -1,33 +1,71 @@
 <!DOCTYPE html>
+<!-- lang="ru" — язык страницы -->
 <html lang="ru">
 <head>
+    <!-- Кодировка UTF-8: чтобы кириллица отображалась правильно.
+         Важно: эта строка должна идти в самом начале <head>. -->
     <meta charset="utf-8">
+
+    <!--
+        Лабораторная работа № 1 — главная страница сайта «Food Construct».
+        Файл index.html — только разметка (структура), стили лежат в css/style.css.
+
+        Что изменилось в лабе 2 на этой странице:
+            1) в меню появился класс active — он подсвечивает текущую страницу;
+            2) футер прижимается к низу экрана, даже если контента мало
+               (это делается в CSS: body — флекс-колонка, main растягивается).
+
+        Структура документа:
+            head    — кодировка, заголовок вкладки, шрифт, подключение CSS
+            header  — шапка: название компании и меню
+            main    — три секции: О нас, Преимущества, Топ-5 блюд
+            footer  — подвал с контактами
+    -->
+    <!-- viewport: страница подстраивается под ширину экрана телефона/планшета -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Текст на вкладке браузера -->
     <title>Food Construct — доставка бизнес-ланчей в Москве</title>
+
+    <!-- Шрифт Montserrat из Google Fonts: preconnect ускоряет загрузку,
+         третья строка подключает сам CSS с начертаниями 400/500/600/700 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Наши стили (общие для всех страниц сайта) -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+    <!-- ШАПКА САЙТА: заголовок h1 и меню nav -->
     <header class="header">
         <h1 class="header__title">Food Construct</h1>
         <nav class="nav">
+            <!-- Класс active (лаба 2) подсвечивает пункт текущей страницы.
+                 Здесь мы на главной — активен пункт «О нас». -->
             <a class="nav__link active" href="#about">О нас</a>
+            <!-- Переход на страницу «Собрать ланч» -->
             <a class="nav__link" href="menu.html">Собрать ланч</a>
+            <!-- Переход на страницу «Заказы» -->
             <a class="nav__link" href="orders.html">Заказы</a>
+            <!-- Якорь на футер этой же страницы (id="contacts") -->
             <a class="nav__link" href="#contacts">Контакты</a>
         </nav>
     </header>
 
+    <!-- ОСНОВНОЕ СОДЕРЖИМОЕ: три секции -->
     <main class="main">
+
+        <!-- Секция «О нас»: фото + заголовок h2 + текст -->
         <section class="about" id="about">
+            <!-- width/height — реальные размеры файла (браузер резервирует место),
+                 alt — описание картинки для доступности -->
             <img class="about__image" src="images/1683967488_d49474.jpg" alt="Бизнес-ланч: стейки на гриле, картошка с колбасками и горячие блюда с гарниром" width="2560" height="1707">
             <h2 class="section-title">О нас</h2>
             <p class="text">Food Construct — доставка бизнес-ланчей в Москве. Мы привезём вам горячую вкусную еду в любую точку города к назначенному времени.</p>
             <p class="text">Каждый день мы готовим комплексные обеды из свежих продуктов: стейки и горячие блюда с гарниром, закуски и напитки. Вы выбираете блюда на свой вкус, а мы аккуратно собираем ланч и привозим его в офис или домой.</p>
         </section>
 
+        <!-- Секция «Преимущества»: заголовок и маркированный список из трёх пунктов -->
         <section class="advantages" id="advantages">
             <h2 class="section-title">Преимущества Food Construct</h2>
             <ul class="advantages__list">
@@ -37,22 +75,27 @@
             </ul>
         </section>
 
+        <!-- Секция «Топ-5 популярных блюд»: заголовок и таблица -->
         <section class="popular" id="popular">
             <h2 class="section-title">Топ-5 популярных блюд</h2>
             <table class="popular__table">
                 <thead>
                     <tr>
+                        <!-- Первая колонка без подписи — это номера строк -->
                         <th class="popular__number"></th>
                         <th>Название</th>
+                        <!-- <br> переносит текст внутри ячейки на вторую строку -->
                         <th>Кол-во заказов<br>в неделю</th>
                         <th>Цена</th>
                     </tr>
                 </thead>
                 <tbody>
+                    <!-- Каждая строка tr — одно блюдо, в ней четыре ячейки td -->
                     <tr>
                         <td class="popular__number">1</td>
                         <td>Стейк с перловкой и грибами</td>
                         <td>185</td>
+                        <!-- &#160; — неразрывный пробел между числом и ₽ -->
                         <td>385&#160;₽</td>
                     </tr>
                     <tr>
@@ -84,8 +127,10 @@
         </section>
     </main>
 
+    <!-- ПОДВАЛ САЙТА: контакты. id="contacts" — цель якорной ссылки «Контакты» -->
     <footer class="footer" id="contacts">
         <p class="footer__text">Позвонить нам <a class="footer__link" href="tel:+70000000000">+7-000-000-00-00</a></p>
     </footer>
+
 </body>
 </html>
