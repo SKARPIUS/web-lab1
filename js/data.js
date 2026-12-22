@@ -1,12 +1,27 @@
-/* Массив всех блюд сайта: keyword, name, price, category, count, image */
+/* =========================================================================
+   Лабораторная работа № 4 — массив всех блюд сайта.
+   Файл подключается в menu.html ПЕРВЫМ (до render.js и order.js).
+
+   Каждый объект — одно блюдо, у него поля:
+       keyword  — название на латинице, уникальное; попадает в data-dish и value опций;
+       name     — название для показа пользователю;
+       price    — цена числом (₽);
+       category — категория на английском: 'soup' | 'main_course' | 'beverage';
+       count    — вес/объём строкой («350 г», «300 мл»);
+       image    — путь к картинке без папки и расширения (к нему добавится images/menu/… .jpg).
+   ========================================================================= */
+
+/* window.dishes — массив делаем свойством window, чтобы он был доступен
+   из других скриптов страницы (render.js, order.js). */
 window.dishes = [
+    /* Супы: категория 'soup' */
     {
-        keyword: 'norwegian_soup',
-        name: 'Норвежский суп',
-        price: 270,
-        category: 'soup',
-        count: '330 г',
-        image: 'soups/norwegian_soup'
+        keyword: 'norwegian_soup',   // латинский идентификатор блюда
+        name: 'Норвежский суп',      // как показываем на странице
+        price: 270,                  // цена в рублях
+        category: 'soup',            // категория — суп
+        count: '330 г',              // вес порции
+        image: 'soups/norwegian_soup' // картинка images/menu/soups/norwegian_soup.jpg
     },
     {
         keyword: 'mushroom_soup',
@@ -24,6 +39,8 @@ window.dishes = [
         count: '350 г',
         image: 'soups/gazpacho'
     },
+
+    /* Главные блюда: категория 'main_course' */
     {
         keyword: 'lasagna',
         name: 'Лазанья',
@@ -48,6 +65,8 @@ window.dishes = [
         count: '280 г',
         image: 'main/chickencutletsandmashedpotatoes'
     },
+
+    /* Напитки: категория 'beverage' */
     {
         keyword: 'orange_juice',
         name: 'Апельсиновый сок',

@@ -2,15 +2,44 @@
 <html lang="ru">
 <head>
     <meta charset="utf-8">
+
+    <!--
+        Лабораторная работа № 4 — страница «Собрать ланч» с выводом блюд через JavaScript.
+
+        Что изменилось по сравнению с лабой 3:
+            1) Карточек блюд больше нет в HTML — они создаются скриптом из массива (js/data.js),
+               а на странице остались только пустые контейнеры с data-атрибутами.
+            2) Вместо выпадающих списков в форме — блок «Ваш заказ» (order-summary):
+               он показывает выбранные блюда, итоговую стоимость или «Ничего не выбрано».
+            3) Выбранные блюда уходят на сервер через скрытые поля input type="hidden"
+               (в них JS записывает keyword выбранного блюда).
+
+        Файлы:
+            menu.html       — разметка этой страницы
+            css/style.css   — общие стили сайта
+            css/menu.css    — стили этой страницы (карточки, форма, сводка заказа)
+            js/data.js      — массив всех блюд
+            js/render.js    — вывод карточек блюд на страницу
+            js/order.js     — выбор блюд, подсчёт стоимости, скрытые поля
+
+        Важно: у каждой страницы свой активный пункт меню — здесь класс active стоит
+        на ссылке «Собрать ланч».
+    -->
+
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Собрать ланч — Food Construct</title>
+
+    <!-- Тот же шрифт, что на главной странице -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Сначала общие стили сайта, потом стили этой страницы -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/menu.css">
 </head>
 <body>
+    <!-- Шапка сайта — такая же, как на главной -->
     <header class="header">
         <h1 class="header__title">Food Construct</h1>
         <nav class="nav">
@@ -21,63 +50,95 @@
         </nav>
     </header>
 
+    <!-- Основное содержимое: три секции меню -->
     <main class="main">
+
+        <!-- Секция 1: супы.
+             Внутри — ПУСТОЙ контейнер div.dishes с data-dishes="soup".
+             Скрипт js/render.js найдёт все элементы [data-dishes], отфильтрует блюда
+             по категории и добавит сюда карточки (3 штуки). -->
         <section class="menu-section">
             <h2 class="section-title">Выберите суп</h2>
             <div class="dishes" data-dishes="soup"></div>
         </section>
 
+        <!-- Секция 2: главные блюда (контейнер для категории main_course) -->
         <section class="menu-section">
             <h2 class="section-title">Выберите главное блюдо</h2>
             <div class="dishes" data-dishes="main_course"></div>
         </section>
 
+        <!-- Секция 3: напитки (контейнер для категории beverage) -->
         <section class="menu-section">
             <h2 class="section-title">Выберите напиток</h2>
             <div class="dishes" data-dishes="beverage"></div>
         </section>
     </main>
 
+    <!-- ================= ФОРМА ЗАКАЗА (лабораторная работа № 4) =================
+         Стоит ПОСЛЕ блока main, отправляется методом POST на httpbin.org. -->
     <section class="order">
         <h2 class="order__title">Сделать заказ</h2>
+
         <form class="order-form" action="https://httpbin.org/post" method="post">
+
+            <!-- ===== ПЕРВЫЙ БЛОК ФОРМЫ — «Ваш заказ» ===== -->
             <div class="order-form__block">
                 <h3 class="order-form__subtitle">Ваш заказ</h3>
 
+                <!-- Блок сводки заказа (order-summary) — его наполняет js/order.js.
+                     Пока ничего не выбрано: видно «Ничего не выбрано»,
+                     а блоки категорий и итог скрыты атрибутом hidden. -->
                 <div class="order-summary">
+                    <!-- Текст для пустого заказа; JS скрывает его (hidden), когда что-то выбрано -->
                     <p class="order-summary__empty">Ничего не выбрано</p>
 
+                    <!-- Строка категории «Суп».
+                         data-summary="soup" — по этому атрибуту JS находит нужный блок.
+                         hidden — изначально блок скрыт. -->
                     <div class="order-summary__item" data-summary="soup" hidden>
+                        <!-- Название категории (жирное) -->
                         <p class="order-summary__category">Суп</p>
+                        <!-- Сюда JS пишет «Гаспачо 195₽» или «Блюдо не выбрано» -->
                         <p class="order-summary__dish"></p>
                     </div>
 
+                    <!-- Категория «Главное блюдо» -->
                     <div class="order-summary__item" data-summary="main_course" hidden>
                         <p class="order-summary__category">Главное блюдо</p>
                         <p class="order-summary__dish"></p>
                     </div>
 
+                    <!-- Категория «Напиток» -->
                     <div class="order-summary__item" data-summary="beverage" hidden>
                         <p class="order-summary__category">Напиток</p>
                         <p class="order-summary__dish"></p>
                     </div>
 
+                    <!-- Блок «Стоимость заказа»: скрыт, пока ничего не выбрано.
+                         JS записывает сюда сумму цен выбранных блюд. -->
                     <div class="order-summary__total" data-summary="total" hidden>
                         <p class="order-summary__total-label">Стоимость заказа</p>
                         <p class="order-summary__total-price"></p>
                     </div>
                 </div>
 
+                <!-- Комментарий к заказу (остался с лабы 3) -->
                 <div class="field">
                     <label class="field__label" for="order-comment">Комментарии к заказу</label>
                     <textarea class="field__control field__control--textarea" id="order-comment" name="comment" rows="5"></textarea>
                 </div>
 
+                <!-- СКРЫТЫЕ ПОЛЯ ФОРМЫ.
+                     В них js/order.js записывает keyword выбранного блюда (gaspacho, lasagna...).
+                     Поэтому на httpbin уходят именно латинские названия блюд, как требует задание.
+                     Пользователь их не видит — они служат только для отправки данных. -->
                 <input type="hidden" name="soup" value="">
                 <input type="hidden" name="main_course" value="">
                 <input type="hidden" name="beverage" value="">
             </div>
 
+            <!-- ===== ВТОРОЙ БЛОК ФОРМЫ — «Ваши данные» (без изменений с лабы 3) ===== -->
             <div class="order-form__block">
                 <h3 class="order-form__subtitle">Ваши данные</h3>
 
@@ -133,10 +194,15 @@
         </form>
     </section>
 
+    <!-- Футер с контактами (id="contacts" — цель якорной ссылки «Контакты») -->
     <footer class="footer" id="contacts">
         <p class="footer__text">Позвонить нам <a class="footer__link" href="tel:+70000000000">+7-000-000-00-00</a></p>
     </footer>
 
+    <!-- Скрипты подключаются в конце body (DOM уже построен) и строго по порядку:
+         1) data.js  — создаёт массив window.dishes
+         2) render.js — рисует карточки по этому массиву
+         3) order.js  — обрабатывает клики «Добавить» и заполняет сводку заказа -->
     <script src="js/data.js"></script>
     <script src="js/render.js"></script>
     <script src="js/order.js"></script>
