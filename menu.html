@@ -2,16 +2,47 @@
 <html lang="ru">
 <head>
     <meta charset="utf-8">
+
+    <!--
+        Лабораторная работа № 6 — страница «Собрать ланч»: комбо-ланчи и уведомления.
+
+        Что добавилось по сравнению с лабой 5:
+            1) Блок «Доступные для заказа комбо» — пять вариантов ланча и десерт,
+               который можно добавить к любому заказу.
+            2) Проверка состава заказа при отправке формы (js/validate.js):
+               если набор блюд не совпадает ни с одним комбо — показывается уведомление.
+            3) Модальное уведомление .notification создаётся скриптом и закрывается кнопкой «Окей 👌».
+
+        Файлы:
+            menu.html       — разметка этой страницы
+            css/style.css   — общие стили сайта
+            css/menu.css    — стили этой страницы (карточки, форма, сводка, фильтры, комбо, уведомления)
+            js/data.js      — массив всех блюд (30 штук), у каждого есть kind
+            js/render.js    — вывод карточек блюд на страницу
+            js/order.js     — выбор блюд, подсчёт стоимости, скрытые поля
+            js/filters.js   — фильтрация блюд по kind
+            js/validate.js  — проверка комбо и показ уведомлений
+
+        Активный пункт меню этой страницы — «Собрать ланч».
+    -->
+
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Собрать ланч — Food Construct</title>
+
+    <!-- Иконка вкладки браузера (favicon); добавлена в лабе 5 -->
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+    <!-- Тот же шрифт, что на главной странице -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Сначала общие стили сайта, потом стили этой страницы -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/menu.css">
 </head>
 <body>
+    <!-- Шапка сайта — такая же, как на главной -->
     <header class="header">
         <h1 class="header__title">Food Construct</h1>
         <nav class="nav">
@@ -22,12 +53,25 @@
         </nav>
     </header>
 
+    <!-- Основное содержимое: пять секций меню (суп, главное блюдо, салат/стартер, напиток, десерт) -->
     <main class="main">
+
+        <!-- ================= БЛОК «ДОСТУПНЫЕ ДЛЯ ЗАКАЗА КОМБО» (лаба 6) =================
+             Стоит в начале main — ПЕРЕД секциями блюд.
+             .combos__list — сетка из трёх колонок (CSS), .combo — флекс-строка иконок.
+             Пять вариантов комбо + отдельная карточка десерта с примечанием. -->
         <section class="combos">
             <h2 class="combos__title">Доступные для заказа комбо</h2>
+
+            <!-- Сетка карточек комбо -->
             <div class="combos__list">
+
+                <!-- КОМБО 1: суп + главное блюдо + салат + напиток.
+                     .combo — флекс-строка: иконки блюд идут слева направо.
+                     .combo__dish — флекс-колонка: иконка сверху, подпись снизу. -->
                 <div class="combo">
                     <div class="combo__dish">
+                        <!-- Иконки 72×72, при наведении приподнимаются и увеличиваются (CSS) -->
                         <img class="combo__image" src="images/combo/soup.png" alt="Суп" width="72" height="72">
                         <p class="combo__caption">Суп</p>
                     </div>
@@ -45,6 +89,7 @@
                     </div>
                 </div>
 
+                <!-- КОМБО 2: суп + главное блюдо + напиток (без салата) -->
                 <div class="combo">
                     <div class="combo__dish">
                         <img class="combo__image" src="images/combo/soup.png" alt="Суп" width="72" height="72">
@@ -60,6 +105,7 @@
                     </div>
                 </div>
 
+                <!-- КОМБО 3: суп + салат + напиток -->
                 <div class="combo">
                     <div class="combo__dish">
                         <img class="combo__image" src="images/combo/soup.png" alt="Суп" width="72" height="72">
@@ -75,6 +121,7 @@
                     </div>
                 </div>
 
+                <!-- КОМБО 4: главное блюдо + салат + напиток -->
                 <div class="combo">
                     <div class="combo__dish">
                         <img class="combo__image" src="images/combo/main.png" alt="Главное блюдо" width="72" height="72">
@@ -90,6 +137,7 @@
                     </div>
                 </div>
 
+                <!-- КОМБО 5: главное блюдо + напиток -->
                 <div class="combo">
                     <div class="combo__dish">
                         <img class="combo__image" src="images/combo/main.png" alt="Главное блюдо" width="72" height="72">
@@ -101,6 +149,9 @@
                     </div>
                 </div>
 
+                <!-- ДЕСЕРТ: отдельная карточка с примечанием.
+                     Класс combo--dessert — модификатор (по нему можно стилизовать отдельно).
+                     .combo__note — подпись мелким курсивом: «на 2 пункта меньше» подписи. -->
                 <div class="combo combo--dessert">
                     <div class="combo__dish">
                         <img class="combo__image" src="images/combo/dessert.png" alt="Десерт" width="72" height="72">
@@ -111,16 +162,25 @@
             </div>
         </section>
 
+        <!-- ================= СЕКЦИЯ 1: СУПЫ ================= -->
         <section class="menu-section">
             <h2 class="section-title">Выберите суп</h2>
+
+            <!-- Блок фильтров.
+                 Кнопки с data-kind="fish|meat|veg" — по этому атрибуту filters.js
+                 понимает, какие блюда оставлять. У категории супы три вида. -->
             <div class="filters">
                 <button class="filters__button" type="button" data-kind="fish">рыбный</button>
                 <button class="filters__button" type="button" data-kind="meat">мясной</button>
                 <button class="filters__button" type="button" data-kind="veg">вегетарианский</button>
             </div>
+
+            <!-- Контейнер для карточек (заполняет js/render.js).
+                 data-dishes="soup" — категория, по которой идёт фильтрация в render.js. -->
             <div class="dishes" data-dishes="soup"></div>
         </section>
 
+        <!-- ================= СЕКЦИЯ 2: ГЛАВНЫЕ БЛЮДА ================= -->
         <section class="menu-section">
             <h2 class="section-title">Выберите главное блюдо</h2>
             <div class="filters">
@@ -131,6 +191,7 @@
             <div class="dishes" data-dishes="main_course"></div>
         </section>
 
+        <!-- ================= СЕКЦИЯ 3: САЛАТЫ И СТАРТЕРЫ (новая в лабе 5) ================= -->
         <section class="menu-section">
             <h2 class="section-title">Выберите салат или стартер</h2>
             <div class="filters">
@@ -141,8 +202,10 @@
             <div class="dishes" data-dishes="salad"></div>
         </section>
 
+        <!-- ================= СЕКЦИЯ 4: НАПИТКИ ================= -->
         <section class="menu-section">
             <h2 class="section-title">Выберите напиток</h2>
+            <!-- У напитков свои виды: холодный (cold) и горячий (hot) -->
             <div class="filters">
                 <button class="filters__button" type="button" data-kind="cold">холодный</button>
                 <button class="filters__button" type="button" data-kind="hot">горячий</button>
@@ -150,8 +213,10 @@
             <div class="dishes" data-dishes="beverage"></div>
         </section>
 
+        <!-- ================= СЕКЦИЯ 5: ДЕСЕРТЫ (новая в лабе 5) ================= -->
         <section class="menu-section">
             <h2 class="section-title">Выберите десерт</h2>
+            <!-- У десертов виды по размеру порции: small / medium / large -->
             <div class="filters">
                 <button class="filters__button" type="button" data-kind="small">маленькая порция</button>
                 <button class="filters__button" type="button" data-kind="medium">средняя порция</button>
@@ -161,51 +226,71 @@
         </section>
     </main>
 
+    <!-- ================= ФОРМА ЗАКАЗА =================
+         Стоит после main, отправляется методом POST на httpbin.org. -->
     <section class="order">
         <h2 class="order__title">Сделать заказ</h2>
+
         <form class="order-form" action="https://httpbin.org/post" method="post">
+
+            <!-- ===== ПЕРВЫЙ БЛОК ФОРМЫ — «Ваш заказ» ===== -->
             <div class="order-form__block">
                 <h3 class="order-form__subtitle">Ваш заказ</h3>
 
+                <!-- Блок сводки заказа: наполняется js/order.js.
+                     Пока ничего не выбрано — видно «Ничего не выбрано»,
+                     все категории и итог скрыты атрибутом hidden. -->
                 <div class="order-summary">
                     <p class="order-summary__empty">Ничего не выбрано</p>
 
+                    <!-- Строки категорий. data-summary совпадает с ключами в selectedDishes
+                         и с именами скрытых полей, поэтому order.js находит их сам. -->
+
+                    <!-- Суп -->
                     <div class="order-summary__item" data-summary="soup" hidden>
                         <p class="order-summary__category">Суп</p>
                         <p class="order-summary__dish"></p>
                     </div>
 
+                    <!-- Главное блюдо -->
                     <div class="order-summary__item" data-summary="main_course" hidden>
                         <p class="order-summary__category">Главное блюдо</p>
                         <p class="order-summary__dish"></p>
                     </div>
 
+                    <!-- Салат/стартер (новая категория лабы 5) -->
                     <div class="order-summary__item" data-summary="salad" hidden>
                         <p class="order-summary__category">Салат/стартер</p>
                         <p class="order-summary__dish"></p>
                     </div>
 
+                    <!-- Напиток -->
                     <div class="order-summary__item" data-summary="beverage" hidden>
                         <p class="order-summary__category">Напиток</p>
                         <p class="order-summary__dish"></p>
                     </div>
 
+                    <!-- Десерт (новая категория лабы 5) -->
                     <div class="order-summary__item" data-summary="dessert" hidden>
                         <p class="order-summary__category">Десерт</p>
                         <p class="order-summary__dish"></p>
                     </div>
 
+                    <!-- Итоговая стоимость: скрыта, пока заказ пуст -->
                     <div class="order-summary__total" data-summary="total" hidden>
                         <p class="order-summary__total-label">Стоимость заказа</p>
                         <p class="order-summary__total-price"></p>
                     </div>
                 </div>
 
+                <!-- Комментарий к заказу -->
                 <div class="field">
                     <label class="field__label" for="order-comment">Комментарии к заказу</label>
                     <textarea class="field__control field__control--textarea" id="order-comment" name="comment" rows="5"></textarea>
                 </div>
 
+                <!-- Скрытые поля: js/order.js записывает сюда keyword выбранных блюд.
+                     name совпадает с названием категории (soup, main_course, salad, beverage, dessert). -->
                 <input type="hidden" name="soup" value="">
                 <input type="hidden" name="main_course" value="">
                 <input type="hidden" name="salad" value="">
@@ -213,6 +298,7 @@
                 <input type="hidden" name="dessert" value="">
             </div>
 
+            <!-- ===== ВТОРОЙ БЛОК ФОРМЫ — «Ваши данные» ===== -->
             <div class="order-form__block">
                 <h3 class="order-form__subtitle">Ваши данные</h3>
 
@@ -268,10 +354,17 @@
         </form>
     </section>
 
+    <!-- Футер с контактами (id="contacts" — цель якорной ссылки «Контакты») -->
     <footer class="footer" id="contacts">
         <p class="footer__text">Позвонить нам <a class="footer__link" href="tel:+70000000000">+7-000-000-00-00</a></p>
     </footer>
 
+    <!-- Скрипты подключаются в конце body строго по порядку:
+         1) data.js    — создаёт массив window.dishes (30 блюд с kind)
+         2) render.js  — рисует карточки из массива
+         3) order.js   — обрабатывает клики «Добавить», считает стоимость, хранит selectedDishes
+         4) filters.js — навешивает обработчики на кнопки фильтров
+         5) validate.js — проверяет состав заказа при отправке (нужен selectedDishes из order.js) -->
     <script src="js/data.js"></script>
     <script src="js/render.js"></script>
     <script src="js/order.js"></script>

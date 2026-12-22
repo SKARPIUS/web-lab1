@@ -1,6 +1,24 @@
-/* Массив всех блюд сайта: keyword, name, price, category, count, image, kind */
+/* =========================================================================
+   Лабораторная работа № 5 — массив всех блюд сайта (30 штук).
+   Файл подключается в menu.html ПЕРВЫМ (до render.js, order.js, filters.js).
+
+   Поля каждого объекта:
+       keyword  — латинское уникальное название (уходит в data-dish и скрытые поля);
+       name     — название для пользователя;
+       price    — цена в рублях (число);
+       category — категория: 'soup' | 'main_course' | 'salad' | 'beverage' | 'dessert';
+       count    — вес/объём строкой («350 г», «300 мл»);
+       image    — путь к картинке без папки и расширения (добавится images/menu/… .jpg);
+       kind     — вид блюда — по нему работают фильтры (новое поле в лабе 5):
+                    супы, главные блюда и салаты: 'fish' | 'meat' | 'veg';
+                    напитки:                     'cold' | 'hot';
+                    десерты:                     'small' | 'medium' | 'large'.
+
+   В каждой категории по 6 блюд (распределение по kind — как в задании).
+   ========================================================================= */
+
 window.dishes = [
-    /* Супы */
+    /* ---------------- СУПЫ (category: 'soup', kind: fish/meat/veg) ---------------- */
     {
         keyword: 'gaspacho',
         name: 'Гаспачо',
@@ -8,7 +26,7 @@ window.dishes = [
         category: 'soup',
         count: '350 г',
         image: 'soups/gazpacho',
-        kind: 'veg'
+        kind: 'veg'          // вегетарианский
     },
     {
         keyword: 'mushroom_soup',
@@ -26,7 +44,7 @@ window.dishes = [
         category: 'soup',
         count: '330 г',
         image: 'soups/norwegian_soup',
-        kind: 'fish'
+        kind: 'fish'         // рыбный
     },
     {
         keyword: 'ramen',
@@ -35,7 +53,7 @@ window.dishes = [
         category: 'soup',
         count: '425 г',
         image: 'soups/ramen',
-        kind: 'meat'
+        kind: 'meat'         // мясной
     },
     {
         keyword: 'tom_yam',
@@ -56,7 +74,7 @@ window.dishes = [
         kind: 'meat'
     },
 
-    /* Главные блюда */
+    /* ---------------- ГЛАВНЫЕ БЛЮДА (category: 'main_course', kind: fish/meat/veg) ---------------- */
     {
         keyword: 'lasagna',
         name: 'Лазанья',
@@ -112,7 +130,7 @@ window.dishes = [
         kind: 'fish'
     },
 
-    /* Салаты и стартеры */
+    /* ---------------- САЛАТЫ И СТАРТЕРЫ (category: 'salad', kind: fish/meat/veg) ---------------- */
     {
         keyword: 'korean_salad_with_egg',
         name: 'Корейский салат с овощами и яйцом',
@@ -168,7 +186,7 @@ window.dishes = [
         kind: 'veg'
     },
 
-    /* Напитки */
+    /* ---------------- НАПИТКИ (category: 'beverage', kind: cold/hot) ---------------- */
     {
         keyword: 'orange_juice',
         name: 'Апельсиновый сок',
@@ -176,7 +194,7 @@ window.dishes = [
         category: 'beverage',
         count: '300 мл',
         image: 'beverages/orangejuice',
-        kind: 'cold'
+        kind: 'cold'         // холодный
     },
     {
         keyword: 'apple_juice',
@@ -203,7 +221,7 @@ window.dishes = [
         category: 'beverage',
         count: '300 мл',
         image: 'beverages/cappuccino',
-        kind: 'hot'
+        kind: 'hot'          // горячий
     },
     {
         keyword: 'green_tea',
@@ -224,7 +242,7 @@ window.dishes = [
         kind: 'hot'
     },
 
-    /* Десерты */
+    /* ---------------- ДЕСЕРТЫ (category: 'dessert', kind: small/medium/large) ---------------- */
     {
         keyword: 'baklava',
         name: 'Пахлава',
@@ -232,7 +250,7 @@ window.dishes = [
         category: 'dessert',
         count: '300 г',
         image: 'desserts/baklava',
-        kind: 'medium'
+        kind: 'medium'       // средняя порция
     },
     {
         keyword: 'cheesecake',
@@ -241,7 +259,7 @@ window.dishes = [
         category: 'dessert',
         count: '125 г',
         image: 'desserts/checheesecake',
-        kind: 'small'
+        kind: 'small'        // маленькая порция
     },
     {
         keyword: 'chocolate_cheesecake',
@@ -277,6 +295,6 @@ window.dishes = [
         category: 'dessert',
         count: '700 г',
         image: 'desserts/donuts2',
-        kind: 'large'
+        kind: 'large'        // большая порция
     }
 ];
